@@ -57,6 +57,24 @@ namespace NariLabs
         /// incorrect field types return `400`. Omit optional fields to use their defaults.
         /// </summary>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::NariLabs.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> GenerateSpeechWriteToAsync(
+
+            global::NariLabs.SpeechRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::NariLabs.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Generate speech<br/>
+        /// Converts complete text to WAV or raw PCM audio. Set `stream: true` for progressive delivery.<br/>
+        /// The JSON body must fit within 64 KiB. Unknown fields, explicit `null` values, and<br/>
+        /// incorrect field types return `400`. Omit optional fields to use their defaults.
+        /// </summary>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::NariLabs.ApiException"></exception>
